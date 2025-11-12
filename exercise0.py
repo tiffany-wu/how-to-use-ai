@@ -8,7 +8,6 @@
 import math
 import numpy
 
-
 # First, start typing "def compute_mean_v1(numbers):"
 # and look for an AI-generated suggestion to complete the function.
 # Click Tab to accept the suggestion.
@@ -29,15 +28,22 @@ def compute_stddev_v1(numbers):
 
 
 
-
-
 # Second, click "Ctrl + I" to open the AI chatbot interface.
 # Type the following instruction to the chatbot:
 # "Can you write some code that computes the mean and standard deviation
 # of the list of numbers? Name these functions compute_mean_v2 and compute_stddev_v2."
 # Click "Send" to get the chatbot's response.
 
+def compute_mean_v2(numbers):
+    """Compute the mean of a list of numbers."""
+    return sum(numbers) / len(numbers)
 
+
+def compute_stddev_v2(numbers):
+    """Compute the standard deviation of a list of numbers."""
+    mean = compute_mean_v2(numbers)
+    variance = sum((x - mean) ** 2 for x in numbers) / len(numbers)
+    return math.sqrt(variance)
 
 
 
@@ -49,19 +55,43 @@ def compute_stddev_v1(numbers):
 # LLMs are a model with stochastic elements, 
 # so you may get different responses each time.
 
+def compute_mean_v3(numbers):
+    """Calculate the average of the numbers."""
+    total = 0
+    for num in numbers:
+        total += num
+    return total / len(numbers)
 
+
+def compute_stddev_v3(numbers):
+    """Calculate the standard deviation of the numbers."""
+    mean = compute_mean_v3(numbers)
+    squared_diffs = [(x - mean) ** 2 for x in numbers]
+    variance = sum(squared_diffs) / len(numbers)
+    return math.sqrt(variance)
 
 
 
 # Fourth, slightly modify the instruction to the chatbot:
-# "I am a slightly more experienced Python programmer.
-# Can you write some example code that computes the mean and standard deviation
-# of the list of numbers? Please use numpy for the calculations, but do not
-# explicitly call the numpy.mean and numpy.std functions.
-# Name these functions compute_mean_v4 and compute_stddev_v4."
+#"I am a slightly more experienced Python programmer.
+#Can you write some example code that computes the mean and standard deviation
+#of the list of numbers? Please use numpy for the calculations, but do not
+#explicitly call the numpy.mean and numpy.std functions.
+#Name these functions compute_mean_v4 and compute_stddev_v4."
 # Click "Send" to get the chatbot's response.
 
+def compute_mean_v4(numbers):
+    """Compute the mean using numpy arrays."""
+    arr = numpy.array(numbers)
+    return numpy.sum(arr) / len(arr)
 
+
+def compute_stddev_v4(numbers):
+    """Compute the standard deviation using numpy arrays."""
+    arr = numpy.array(numbers)
+    mean = compute_mean_v4(numbers)
+    variance = numpy.sum((arr - mean) ** 2) / len(arr)
+    return numpy.sqrt(variance)
 
 
 
@@ -76,10 +106,20 @@ def compute_stddev_v1(numbers):
 # LLMs can be parameterized differently, 
 # so you may get different responses from each.
 
+def compute_mean_v5(numbers):
+    """Calculate mean using reduce function."""
+    from functools import reduce
+    total = reduce(lambda x, y: x + y, numbers)
+    return total / len(numbers)
 
 
-
-
+def compute_stddev_v5(numbers):
+    """Calculate standard deviation using map and reduce."""
+    from functools import reduce
+    mean = compute_mean_v5(numbers)
+    squared_diffs = list(map(lambda x: (x - mean) ** 2, numbers))
+    variance = reduce(lambda x, y: x + y, squared_diffs) / len(numbers)
+    return math.sqrt(variance)
 
 
 # Sixth, we will write a much more verbose instruction to the chatbot.
@@ -93,6 +133,58 @@ def compute_stddev_v1(numbers):
 # How did the chatbot's example code differ?
 # LLMs typically provide longer responses if your instruction is more detailed.
 # Roughly, the number of words are referred to as "tokens" in LLM terminology. 
+
+def compute_mean_v6(numbers):
+    """
+    Compute the mean (average) of a list of numbers.
+    
+    The mean is calculated by adding all the numbers together and dividing
+    by how many numbers there are. For example, the mean of [1, 2, 3] is
+    (1 + 2 + 3) / 3 = 2.
+    """
+    # Step 1: Add all the numbers together using sum()
+    total = sum(numbers)
+    
+    # Step 2: Count how many numbers there are using len()
+    count = len(numbers)
+    
+    # Step 3: Divide the total by the count to get the average
+    mean = total / count
+    
+    return mean
+
+
+def compute_stddev_v6(numbers):
+    """
+    Compute the standard deviation of a list of numbers.
+    
+    Standard deviation measures how spread out the numbers are from the average.
+    A small standard deviation means the numbers are close to the average,
+    while a large standard deviation means they are spread out.
+    
+    To calculate it:
+    1. Find the mean (average)
+    2. For each number, subtract the mean and square the result
+    3. Find the average of those squared differences (this is variance)
+    4. Take the square root of the variance
+    """
+    # Step 1: Calculate the mean using our compute_mean_v6 function
+    mean = compute_mean_v6(numbers)
+    
+    # Step 2: For each number, calculate (number - mean)^2
+    # We do this using a list comprehension, which is a concise way to
+    # create a new list by transforming each element
+    squared_differences = [(x - mean) ** 2 for x in numbers]
+    
+    # Step 3: Calculate the average of the squared differences
+    # This average is called the "variance"
+    variance = sum(squared_differences) / len(numbers)
+    
+    # Step 4: Take the square root of the variance to get standard deviation
+    # The square root brings the value back to the original scale
+    standard_deviation = math.sqrt(variance)
+    
+    return standard_deviation
 
 
 
