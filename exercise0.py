@@ -13,8 +13,13 @@ import numpy
 # and look for an AI-generated suggestion to complete the function.
 # Click Tab to accept the suggestion.
 
+def compute_mean_v1(numbers): 
+    return sum(numbers) / len(numbers)
 
-
+def compute_stddev_v1(numbers):
+    mean = compute_mean_v1(numbers)
+    variance = sum((x - mean) ** 2 for x in numbers) / len(numbers)
+    return math.sqrt(variance)
 
 
 # If no suggestion to compute the standard deviation appears,
